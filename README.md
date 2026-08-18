@@ -1,4 +1,3 @@
-```markdown
 DevTrack
 
 A minimal Django backend for tracking engineering issues — bugs, priorities, and statuses, similar to a stripped-down GitHub Issues.
@@ -12,6 +11,8 @@ git clone
 cd devtrack-project
 
 ```
+
+
 2. Create and activate a virtual environment:
 ```
 
@@ -20,6 +21,8 @@ venv\Scripts\activate # Windows
 source venv/bin/activate # Mac/Linux
 
 ```
+
+
 3. Install Django:
 ```
 
@@ -39,8 +42,6 @@ python manage.py runserver
 
 ```
 6. The API is now available at `http://127.0.0.1:8000/api/`
-```
-
 
 
 ### Step 4 -"Endpoints" section
@@ -88,7 +89,7 @@ Endpoints
 
 ```
 
-### Step 5 — "Design Decision"
+### Design Decision
 
 I used `@csrf_exempt` on both `reporters_view` and `issues_view` because this API is   
 tested via Postman (an external client), not through Django's own HTML forms — so   
@@ -96,7 +97,7 @@ there's no CSRF token available to send, and Django's built-in CSRF protection i
 designed for browser-based form submissions, not for a token-less JSON API like this one.  
 
 
-### Step 6 —  Postman screenshots
+### Postman screenshots
 
 ### Reporter — Success (201 Created)
 
