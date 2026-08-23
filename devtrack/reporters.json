@@ -6,15 +6,9 @@
     "team": "backend"
   },
   {
-    "id": 1,
-    "name": "Asha Patel",
-    "email": "asha@example.com",
-    "team": "backend"
-  },
-  {
-    "id": 1,
-    "name": "Asha Patel",
-    "email": "asha@example.com",
+    "id": 5,
+    "name": "Test User",
+    "email": "test@example.com",
     "team": "backend"
   }
 ]

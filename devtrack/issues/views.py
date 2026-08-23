@@ -49,10 +49,27 @@ def reporters_view(request):
             return JsonResponse({'error': 'Invalid JSON body'}, status=400)
 
         reporters = read_json(REPORTERS_FILE)
+
+        # NEW: Check for duplicate ID
+        if any(r['id'] == reporter.id for r in reporters):
+            return JsonResponse({'error': f'Reporter with id {reporter.id} already exists'}, status=400)
+
         reporters.append(reporter.to_dict())
         write_json(REPORTERS_FILE, reporters)
 
         return JsonResponse(reporter.to_dict(), status=201)
+
+    # GET — this part stays exactly as you have it, no changes needed
+    reporters = read_json(REPORTERS_FILE)
+    reporter_id = request.GET.get('id')
+
+    if reporter_id is not None:
+        for r in reporters:
+            if r['id'] == int(reporter_id):
+                return JsonResponse(r, status=200)
+        return JsonResponse({'error': 'Reporter not found'}, status=404)
+
+    return JsonResponse(reporters, safe=False, status=200)
 
     # GET
     reporters = read_json(REPORTERS_FILE)
